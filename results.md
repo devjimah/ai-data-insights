@@ -1,0 +1,120 @@
+RECORD COUNT: 366
+
+OVERALL KPIs:
+Avg Ridership: 2016
+Avg Sales: 2019
+Avg Delays/Day: 2.81
+Avg Delay Min: 8.91
+Total Ridership: 737985
+Total Sales: 738926
+Total Delay Incidents: 1030
+
+MONTHLY AVERAGES:
+Jan: AvgR=2085 | AvgS=2094 | TotalDC=51 | AvgDM=6.3 | N=31
+Feb: AvgR=2325 | AvgS=2349 | TotalDC=50 | AvgDM=6.3 | N=29
+Mar: AvgR=2478 | AvgS=2496 | TotalDC=71 | AvgDM=6.5 | N=31
+Apr: AvgR=2480 | AvgS=2473 | TotalDC=133 | AvgDM=10.4 | N=30
+May: AvgR=2335 | AvgS=2308 | TotalDC=114 | AvgDM=11.4 | N=31
+Jun: AvgR=2184 | AvgS=2169 | TotalDC=121 | AvgDM=12.4 | N=30
+Jul: AvgR=1909 | AvgS=1900 | TotalDC=65 | AvgDM=6.5 | N=31
+Aug: AvgR=1673 | AvgS=1674 | TotalDC=55 | AvgDM=7.2 | N=31
+Sep: AvgR=1596 | AvgS=1612 | TotalDC=108 | AvgDM=12.2 | N=30
+Oct: AvgR=1587 | AvgS=1597 | TotalDC=127 | AvgDM=13.1 | N=31
+Nov: AvgR=1708 | AvgS=1719 | TotalDC=52 | AvgDM=8.1 | N=30
+Dec: AvgR=1854 | AvgS=1853 | TotalDC=83 | AvgDM=6.5 | N=31
+
+H1 vs H2:
+H1 AvgR: 2314
+H2 AvgR: 1722
+Change: -25.6%
+H1 AvgDC: 2.97
+H2 AvgDC: 2.66
+H1 AvgDM: 8.9
+H2 AvgDM: 8.9
+
+DAY OF WEEK:
+Sun: AvgR=2036 | N=52
+Mon: AvgR=1988 | N=53
+Tue: AvgR=2043 | N=53
+Wed: AvgR=1982 | N=52
+Thu: AvgR=2033 | N=52
+Fri: AvgR=1998 | N=52
+Sat: AvgR=2034 | N=52
+
+CORRELATIONS:
+Ridership vs Sales: 0.9875
+DelayCount vs Sales: 0.0618
+DelayCount vs Ridership: 0.0692
+AvgDelayMin vs Ridership: -0.0538
+AvgDelayMin vs Sales: -0.0625
+
+TOP 10 RIDERSHIP DAYS:
+1. 4/23/2024: 2958 (Tue)
+2. 4/16/2024: 2861 (Tue)
+3. 5/5/2024: 2856 (Sun)
+4. 3/23/2024: 2789 (Sat)
+5. 3/14/2024: 2788 (Thu)
+6. 3/12/2024: 2777 (Tue)
+7. 3/6/2024: 2721 (Wed)
+8. 5/2/2024: 2712 (Thu)
+9. 4/1/2024: 2693 (Mon)
+10. 3/27/2024: 2681 (Wed)
+
+BOTTOM 10 RIDERSHIP DAYS:
+1. 11/21/2024: 1500 (Thu)
+2. 11/20/2024: 1500 (Wed)
+3. 11/18/2024: 1500 (Mon)
+4. 11/3/2024: 1500 (Sun)
+5. 10/28/2024: 1500 (Mon)
+6. 10/27/2024: 1500 (Sun)
+7. 10/22/2024: 1500 (Tue)
+8. 10/19/2024: 1500 (Sat)
+9. 10/18/2024: 1500 (Fri)
+10. 10/17/2024: 1500 (Thu)
+
+QUARTERLY:
+Q1: AvgR=2295 | AvgDC=1.89 | AvgDM=6.4
+Q2: AvgR=2333 | AvgDC=4.04 | AvgDM=11.4
+Q3: AvgR=1727 | AvgDC=2.48 | AvgDM=8.6
+Q4: AvgR=1717 | AvgDC=2.85 | AvgDM=9.2
+
+ANOMALIES (>15%):
+1/14/2024: R=1728 7dAvg=2126 Dev=-18.7%
+1/21/2024: R=2461 7dAvg=1929 Dev=27.6%
+2/1/2024: R=2624 7dAvg=2146 Dev=22.3%
+2/7/2024: R=1905 7dAvg=2268 Dev=-16%
+3/15/2024: R=1954 7dAvg=2585 Dev=-24.4%
+3/20/2024: R=2091 7dAvg=2469 Dev=-15.3%
+4/16/2024: R=2861 7dAvg=2406 Dev=18.9%
+4/20/2024: R=2090 7dAvg=2531 Dev=-17.4%
+4/23/2024: R=2958 7dAvg=2486 Dev=19%
+5/15/2024: R=2674 7dAvg=2290 Dev=16.8%
+5/22/2024: R=1999 7dAvg=2391 Dev=-16.4%
+6/5/2024: R=2593 7dAvg=2251 Dev=15.2%
+6/28/2024: R=2574 7dAvg=2137 Dev=20.4%
+6/30/2024: R=1841 7dAvg=2208 Dev=-16.6%
+7/1/2024: R=1790 7dAvg=2167 Dev=-17.4%
+7/8/2024: R=1641 7dAvg=1963 Dev=-16.4%
+7/23/2024: R=1543 7dAvg=1912 Dev=-19.3%
+7/28/2024: R=2550 7dAvg=1850 Dev=37.9%
+8/2/2024: R=1678 7dAvg=2006 Dev=-16.3%
+8/4/2024: R=1572 7dAvg=1974 Dev=-20.4%
+8/8/2024: R=2162 7dAvg=1718 Dev=25.9%
+8/22/2024: R=2041 7dAvg=1584 Dev=28.9%
+9/5/2024: R=1901 7dAvg=1567 Dev=21.3%
+9/9/2024: R=1959 7dAvg=1607 Dev=21.9%
+9/23/2024: R=1830 7dAvg=1524 Dev=20.1%
+9/27/2024: R=1789 7dAvg=1551 Dev=15.3%
+10/9/2024: R=1822 7dAvg=1544 Dev=18%
+10/11/2024: R=1934 7dAvg=1571 Dev=23.1%
+11/19/2024: R=2087 7dAvg=1657 Dev=26%
+11/22/2024: R=1920 7dAvg=1664 Dev=15.4%
+12/17/2024: R=2175 7dAvg=1741 Dev=24.9%
+12/27/2024: R=2272 7dAvg=1893 Dev=20%
+Total anomalies: 32
+
+Peak month: Apr (2480)
+Trough month: Oct (1587)
+
+Days at 1500 ridership floor: 42
+Floor day dates: 8/9/2024, 8/11/2024, 8/15/2024, 8/18/2024, 8/21/2024, 8/24/2024, 8/26/2024, 8/28/2024, 9/1/2024, 9/2/2024, 9/3/2024, 9/4/2024, 9/7/2024, 9/11/2024, 9/12/2024, 9/14/2024, 9/17/2024, 9/18/2024, 9/19/2024, 9/20/2024, 9/21/2024, 9/22/2024, 9/24/2024, 9/25/2024, 9/28/2024, 10/1/2024, 10/4/2024, 10/6/2024, 10/10/2024, 10/12/2024, 10/13/2024, 10/16/2024, 10/17/2024, 10/18/2024, 10/19/2024, 10/22/2024, 10/27/2024, 10/28/2024, 11/3/2024, 11/18/2024, 11/20/2024, 11/21/2024

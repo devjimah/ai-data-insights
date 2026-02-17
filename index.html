@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UrbanTransit — 2024 Data Insights Dashboard</title>
+    <meta
+      name="description"
+      content="Interactive data analysis dashboard for UrbanTransit 2024 ridership, ticket sales, and delay data."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect
+                  x="2"
+                  y="8"
+                  width="24"
+                  height="14"
+                  rx="4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="9"
+                  cy="22"
+                  r="2.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <circle
+                  cx="19"
+                  cy="22"
+                  r="2.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <line
+                  x1="6"
+                  y1="5"
+                  x2="22"
+                  y2="5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="8"
+                  y1="2"
+                  x2="20"
+                  y2="2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h1>UrbanTransit</h1>
+              <p class="subtitle">2024 Annual Operations Dashboard</p>
+            </div>
+          </div>
+          <div class="header-stats">
+            <div class="header-stat">
+              <span class="stat-label">Total Records</span>
+              <span class="stat-value" id="totalRecords">366</span>
+            </div>
+            <div class="header-stat">
+              <span class="stat-label">Date Range</span>
+              <span class="stat-value">Jan–Dec 2024</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-section">
+        <div class="kpi-grid">
+          <div class="kpi-card kpi-ridership">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-data">
+              <span class="kpi-value" id="avgRidership">—</span>
+              <span class="kpi-label">Avg Daily Ridership</span>
+            </div>
+            <div class="kpi-trend" id="ridershipTrend"></div>
+          </div>
+          <div class="kpi-card kpi-sales">
+            <div class="kpi-icon">🎫</div>
+            <div class="kpi-data">
+              <span class="kpi-value" id="avgSales">—</span>
+              <span class="kpi-label">Avg Daily Ticket Sales</span>
+            </div>
+            <div class="kpi-trend" id="salesTrend"></div>
+          </div>
+          <div class="kpi-card kpi-delays">
+            <div class="kpi-icon">⏱️</div>
+            <div class="kpi-data">
+              <span class="kpi-value" id="avgDelays">—</span>
+              <span class="kpi-label">Avg Delays/Day</span>
+            </div>
+            <div class="kpi-trend" id="delaysTrend"></div>
+          </div>
+          <div class="kpi-card kpi-minutes">
+            <div class="kpi-icon">🕐</div>
+            <div class="kpi-data">
+              <span class="kpi-value" id="avgDelayMin">—</span>
+              <span class="kpi-label">Avg Delay (mins)</span>
+            </div>
+            <div class="kpi-trend" id="delayMinTrend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <!-- Monthly Averages -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h2>Monthly Average Ridership & Ticket Sales</h2>
+            <p class="chart-desc">
+              Side-by-side monthly performance comparison
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Daily Ridership Trend -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h2>Daily Ridership Trend (Full Year)</h2>
+            <p class="chart-desc">Look for seasonal patterns and sharp drops</p>
+          </div>
+          <div class="chart-container chart-tall">
+            <canvas id="dailyRidershipChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Two column -->
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2>Ridership by Day of Week</h2>
+              <p class="chart-desc">Average across the entire year</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="dayOfWeekChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2>Monthly Delay Count</h2>
+              <p class="chart-desc">Total delay incidents per month</p>
+            </div>
+            <div class="chart-container">
+              <canvas id="delayCountChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Correlation Scatter -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h2>Delay Count vs. Ticket Sales (Correlation Check)</h2>
+            <p class="chart-desc">
+              Each dot = one day. Is there a link between delays and sales?
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="correlationChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Avg Delay Minutes by Month -->
+        <div class="chart-card full-width">
+          <div class="chart-header">
+            <h2>Average Delay Duration by Month (Minutes)</h2>
+            <p class="chart-desc">
+              Are delays getting longer or shorter over the year?
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="delayMinutesChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Analysis Tables -->
+      <section class="analysis-section">
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <h2>📊 Monthly Summary</h2>
+            <div class="table-wrapper">
+              <table id="monthlySummaryTable">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Avg Ridership</th>
+                    <th>Avg Sales</th>
+                    <th>Total Delays</th>
+                    <th>Avg Delay (min)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="analysis-card">
+            <h2>🔍 Anomaly Detection</h2>
+            <p class="anomaly-desc">
+              Days where ridership deviated significantly from the rolling 7-day
+              average (±20% or more)
+            </p>
+            <div class="table-wrapper">
+              <table id="anomalyTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Ridership</th>
+                    <th>7-Day Avg</th>
+                    <th>Deviation</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Correlation Stats -->
+        <div class="analysis-card full-width">
+          <h2>📈 Correlation Analysis</h2>
+          <div class="correlation-grid" id="correlationStats"></div>
+        </div>
+
+        <!-- Top / Bottom Days -->
+        <div class="analysis-grid">
+          <div class="analysis-card">
+            <h2>🏆 Top 10 Ridership Days</h2>
+            <div class="table-wrapper">
+              <table id="topDaysTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Ridership</th>
+                    <th>Day</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="analysis-card">
+            <h2>📉 Bottom 10 Ridership Days</h2>
+            <div class="table-wrapper">
+              <table id="bottomDaysTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Ridership</th>
+                    <th>Day</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          UrbanTransit 2024 Data Insights Dashboard — Built for the Operations
+          Team
+        </p>
+      </footer>
+    </div>
+
+    <script src="analysis.js"></script>
+  </body>
+</html>
